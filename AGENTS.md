@@ -4,7 +4,7 @@ This is Kevin Wang's personal website. Read README.md for the public introductio
 
 ## Current direction
 
-- Version 2 is being developed on `redesign/v2`. The `v1` tag preserves the original site at `da79bc4`. Keep `main` as the original until Kevin requests a release.
+- Version 2 is live at `https://kevinjwang.xyz/` on Vercel, deploying from `main`. The `v1` tag preserves the original site at `da79bc4`.
 - Preserve the warm neutral palette, muted blue sections, rounded shapes, Poppins headings, and Inter body text. Use matching dark-theme tokens for any new UI.
 - Main pages: Home, About (career and education timeline), Writing, and Travel. Early coding projects live in an archive linked from About.
 - The homepage has no introductory eyebrow above "Hi, I’m Kevin." and no numbered section labels. Kevin removed the `kw.` wordmark and the “That’s me, for now.” eyebrow above the sign-off.
@@ -30,11 +30,11 @@ This is Kevin Wang's personal website. Read README.md for the public introductio
 - Kevin explicitly chose to continue hosting travel photos on Imgur. Keep originals outside the repository unless he requests otherwise. Captions were written from visual review and can be refined with his feedback.
 - Existing image counts: China 91, UK 39, US 71. Kevin removed the lobster dinner (`j0r7XcZ`), Campbell’s Soup Cans (`m9TwaOt`), and Van Gogh self-portrait (`VmN35lc`) photos. The unavailable Imgur image `H4D1YEF` was omitted; `fygUI7Z` is the Bean photo already included, not a replacement.
 - Link previews share one 1200×630 card, `images/share/preview.jpg`, generated from `scripts/share-card.html`: `kevinjwang.xyz` in Poppins with a green dot on warm off-white (`#f5f3ed`), with a small clip-art goat peeking over the “g” in “wang” and no subtitle. The goat echoes the profile photo’s pink-and-blue decorations. Kevin chose this over the full-body and softer illustrated goats. Build-time assets, bundled Poppins, and its license live in `scripts/share-card-assets/`. Image tags are emitted only when `SITE_URL` is set.
-- Version 2 has a separate Vercel review deployment that updates from pushes to `redesign/v2`. Keep `main` and the original live-site hosting unchanged unless Kevin requests a release.
+- Vercel publishes the generated `dist/` site from `main`; approved merges trigger production deployments. GitHub Pages serves the repository-root `index.html` redirect from the old address to `https://kevinjwang.xyz/`. Keep that redirect separate from the generated homepage, and keep the custom domain hosted by Vercel.
 
 ## Release workflow and README date
 
-- Do all development on branches. Keep `main` unchanged until Kevin explicitly requests a merge/release; do not commit directly to `main`.
+- Start new feature branches from the latest `main`. Do not commit development changes directly to `main`; merge only when Kevin explicitly requests a merge/release.
 - The README starts with a `Page last updated Month Year` line, using the full month name and four-digit year. It records changes merged into `main`, not branch activity or preview deployments.
 - For every approved merge into `main`, compare that line with the actual merge month/year. Update it to `Page last updated Month Year` only if the month or year differs. Include any required edit in the release branch/PR so it arrives in `main` with the merge. Recheck the date if the merge is delayed across a month boundary.
 - Do not bump the date for ordinary development commits, pushes, builds, or Vercel previews. If the month/year already matches, leave it unchanged.
@@ -69,4 +69,4 @@ This is Kevin Wang's personal website. Read README.md for the public introductio
 
 ## Cloud workflow
 
-Use the latest `redesign/v2` branch as the starting point, not `main`. Reopen the same cloud task for ongoing edits; save changes back to a branch or pull request when handing work between cloud and local environments. Check the working tree before pulling or switching branches, and preserve any uncommitted work.
+Start new cloud work on a feature branch based on the latest `main`. Reopen the same cloud task and continue its existing feature branch for ongoing edits; save changes back to a branch or pull request when handing work between cloud and local environments. Check the working tree before pulling or switching branches, and preserve any uncommitted work. Merging into `main` deploys the live site and requires Kevin's explicit approval.

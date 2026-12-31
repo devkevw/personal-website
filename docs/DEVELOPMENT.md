@@ -99,7 +99,7 @@ Run `node scripts/generate-share-card.mjs` to regenerate the active preview, usi
 
 ## Release workflow
 
-Make changes on development or feature branches, then merge into `main` when a release is approved. Do not commit changes directly to `main`.
+Start new feature branches from the latest `main`, then merge into `main` when Kevin approves a release. Merges into `main` trigger Vercel production deployments. Do not commit development changes directly to `main`.
 
 The “Page last updated Month Year” line at the top of this README tracks changes merged into `main`. For every merge into `main`, compare the recorded month and year with the actual merge month and year. Update the line only if they differ, including that edit in the release branch or pull request so it lands with the merge. If a release is delayed into another month, refresh the date before merging.
 
@@ -107,7 +107,7 @@ Ordinary branch commits, preview deployments, and local builds do not change thi
 
 ## Version history
 
-The annotated tag **`v1`** preserves the original site at commit `da79bc4`. Version 2 is developed on **`redesign/v2`**; `main` remains unchanged. Use the version 2 branch when creating a cloud environment; the original on `main` has a different file structure and no npm commands.
+The annotated tag **`v1`** preserves the original site at commit `da79bc4`. Version 2 is live on Vercel at `https://kevinjwang.xyz/`, deploying from **`main`**. Start new development on a feature branch based on the latest `main`. The original GitHub Pages address redirects to the live site through the repository-root `index.html`.
 
 Inspect original files without changing your current work:
 
@@ -122,7 +122,7 @@ Version 1 is a Git snapshot, not a public `/v1` route. Save or commit current wo
 
 Reusable cloud setup lives in [`scripts/setup-cloud.sh`](../scripts/setup-cloud.sh); run it with `bash scripts/setup-cloud.sh`. It uses the image's installed Chromium and does not download a browser. See [`docs/cloud/START.md`](cloud/START.md) for startup and readiness checks.
 
-Select `devkevw/personal-website` and start from `redesign/v2`. Ask the environment setup assistant to read `AGENTS.md`, use Node.js 22 or newer, run `npm ci`, and verify `npm run build`, `npm test`, and `npm run test:browser`. The cloud image's installed `/usr/bin/chromium` is selected automatically. If it is unavailable, install Playwright Chromium with `npx playwright install --with-deps chromium`.
+Select `devkevw/personal-website` and start new work on a feature branch based on the latest `main`. For ongoing work, reopen the same task and continue its existing feature branch, preserving local changes before pulling or switching branches. Ask the environment setup assistant to read `AGENTS.md`, use Node.js 22 or newer, run `npm ci`, and verify `npm run build`, `npm test`, and `npm run test:browser`. The cloud image's installed `/usr/bin/chromium` is selected automatically. If it is unavailable, install Playwright Chromium with `npx playwright install --with-deps chromium`.
 
 Start a preview with `HOST=0.0.0.0 npm run dev` if required by the cloud environment, then open it through that environment's preview or forwarded port. The default port is 4173; `PORT` can override it. A cloud localhost address does not point to the cloud workspace when opened directly on a phone.
 
