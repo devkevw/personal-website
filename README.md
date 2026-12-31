@@ -1,4 +1,4 @@
-Page last updated November 2026
+Page last updated December 2026
 
 # My Personal Website
 
